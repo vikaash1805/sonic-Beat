@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: sonic-beat
+    runtime: node
+    plan: starter
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /var/data/sonic-beat
+    disk:
+      name: sonic-beat-music
+      mountPath: /var/data/sonic-beat
+      sizeGB: 5

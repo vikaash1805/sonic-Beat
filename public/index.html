@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SONIC BEAT — Music Library &amp; Player</title>
+  <link rel="icon" type="image/jpeg" href="/assets/sonic-beat-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Entrance Splash & Music-Themed Login / Sign Up Screen -->
+  <section class="auth-screen" id="authScreen" aria-label="Sonic Beat Entrance and Login">
+    <canvas id="authBeatCanvas" aria-hidden="true"></canvas>
+    <div class="beat-aura-rings" aria-hidden="true">
+      <span class="beat-ring r1"></span>
+      <span class="beat-ring r2"></span>
+      <span class="beat-ring r3"></span>
+    </div>
+
+    <button class="beat-sound-toggle" id="beatSoundToggle" type="button" title="Toggle background beat audio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      <span id="beatSoundLabel">Beat Sound: Off</span>
+    </button>
+
+    <div class="auth-stage" id="authStage">
+      <!-- Music-Themed Login & Sign Up Card with Logo Inside -->
+      <div class="auth-card" id="authCard">
+        <div class="auth-card-brand" id="authLogoHero">
+          <div class="auth-logo-orb">
+            <img src="/assets/sonic-beat-logo.jpg" alt="Sonic Beat Music Logo" class="auth-logo-img" />
+          </div>
+          <h1 class="auth-brand-title">SONIC BEAT</h1>
+          <p class="auth-brand-tagline">Feel Every Beat • Personal Music Studio</p>
+          <div class="auth-eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div id="authFormsBody" class="auth-forms-body">
+          <div class="auth-tabs" role="tablist">
+            <button class="auth-tab active" id="showLoginTabBtn" type="button" role="tab" aria-selected="true">Log In</button>
+            <button class="auth-tab" id="showSignupTabBtn" type="button" role="tab" aria-selected="false">Sign Up</button>
+          </div>
+
+          <div class="auth-error hidden" id="authError" role="alert"></div>
+
+          <!-- Log In Form -->
+          <form id="loginForm" class="auth-form">
+            <div class="auth-form-intro">
+              <span class="music-badge">♪ STUDIO ACCESS</span>
+              <h2>Welcome Back to the Beat</h2>
+            </div>
+
+            <label class="field-label">
+              <span>Email Address</span>
+              <input type="email" id="loginEmailInput" placeholder="artist@sonicbeat.app" autocomplete="email" required />
+            </label>
+            <label class="field-label">
+              <span>Password</span>
+              <input type="password" id="loginPasswordInput" placeholder="Enter your password" autocomplete="current-password" required />
+            </label>
+
+            <button class="upload-btn auth-submit-btn" id="loginSubmitBtn" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span>Log In &amp; Enter Studio</span>
+            </button>
+          </form>
+
+          <!-- Sign Up Form (Music Form) -->
+          <form id="signupForm" class="auth-form hidden">
+            <div class="auth-form-intro">
+              <span class="music-badge">♫ NEW LISTENER PROFILE</span>
+              <h2>Create Your Music Pass</h2>
+            </div>
+
+            <label class="field-label">
+              <span>Listener / Artist Name</span>
+              <input type="text" id="signupNameInput" minlength="2" maxlength="80" placeholder="Your Stage Name" autocomplete="name" required />
+            </label>
+            <label class="field-label">
+              <span>Email Address</span>
+              <input type="email" id="signupEmailInput" placeholder="you@sonicbeat.app" autocomplete="email" required />
+            </label>
+            <label class="field-label">
+              <span>Favorite Music Vibe</span>
+              <select id="signupGenreSelect">
+                <option value="Tamil & Melody">Tamil &amp; Melody</option>
+                <option value="Pop & Dance">Pop &amp; Dance</option>
+                <option value="Hip-Hop & Rap">Hip-Hop &amp; Rap</option>
+                <option value="Rock & Indie">Rock &amp; Indie</option>
+                <option value="Classical & Acoustic">Classical &amp; Acoustic</option>
+                <option value="Electronic / EDM">Electronic / EDM</option>
+                <option value="Lo-Fi & Chill">Lo-Fi &amp; Chill</option>
+                <option value="All Genres">All Genres</option>
+              </select>
+            </label>
+            <label class="field-label">
+              <span>Password (min 6 characters)</span>
+              <input type="password" id="signupPasswordInput" minlength="6" placeholder="Create a strong password" autocomplete="new-password" required />
+            </label>
+
+            <button class="upload-btn auth-submit-btn" id="signupSubmitBtn" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+              <span>Sign Up &amp; Start Listening</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="auth-apk-bar" id="authApkBar">
+          <span class="auth-apk-label" id="authApkLabel">Use Sonic Beat on Android</span>
+          <a class="apk-pill-btn apk-download-btn" id="authDownloadApkBtn" href="/api/app/download" download="SonicBeat.apk" title="Download SonicBeat.apk for Android">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-1-6h-3V8h-2v5H8l4 4 4-4z"/></svg>
+            <span>Download APK</span>
+          </a>
+          <button class="apk-pill-btn hidden" id="authConnectServerBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+            <span>Cloud Server</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell hidden" id="appShell">
+    <!-- Main Content (Full Width) -->
+    <main class="main-content" id="mainScroll">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-card" id="brandHomeBtn" title="Go to Home">
+            <div class="logo-ring">
+              <img src="/assets/sonic-beat-logo.jpg" alt="Sonic Beat Logo" class="brand-logo" />
+            </div>
+            <div class="brand-text">
+              <h1>SONIC BEAT</h1>
+              <p>Golden Studio</p>
+            </div>
+          </div>
+
+          <div class="history-nav">
+            <button class="circle-nav-btn" id="navBackBtn" title="Go back" type="button" disabled>
+              <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <button class="circle-nav-btn" id="navForwardBtn" title="Go forward" type="button" disabled>
+              <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="search" id="searchInput" placeholder="What do you want to play?" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="storage-pill" id="storageModePill">Dual Persistent</span>
+          <div class="user-pill hidden" id="userBadgePill">
+            <span class="user-note">♪</span>
+            <span id="userBadgeText">Listener</span>
+          </div>
+          <a class="icon-action-pill apk-download-btn" id="topbarDownloadApkBtn" href="/api/app/download" download="SonicBeat.apk" title="Download Sonic Beat Android APK">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-1-6h-3V8h-2v5H8l4 4 4-4z"/></svg>
+            <span>Download APK</span>
+          </a>
+          <button class="icon-action-pill" id="analyzeDuplicatesBtn" title="Analyze library and remove duplicate songs" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+            <span>Remove Duplicates</span>
+          </button>
+          <button class="upload-btn" id="uploadBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+            <span>Upload</span>
+          </button>
+          <button class="icon-action-pill hidden" id="logoutBtn" title="Log out" type="button">
+            <span>Log Out</span>
+          </button>
+          <input
+            type="file"
+            id="fileInput"
+            accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.aac,.opus,.webm,.wma"
+            multiple
+            hidden
+          />
+        </div>
+      </header>
+
+      <!-- Home Hero & Quick Picks (shown in Home view) -->
+      <section class="home-section" id="homeSection">
+        <div class="hero-banner" id="dropZone">
+          <div class="hero-logo-wrap">
+            <img src="/assets/sonic-beat-logo.jpg" alt="Sonic Beat Emblem" class="hero-logo" />
+          </div>
+          <div class="hero-copy">
+            <span class="eyebrow">SONIC BEAT PERSONAL STUDIO</span>
+            <h2 id="greetingTitle">Good morning</h2>
+            <p>
+              Upload songs from your local device, organize custom playlists like Spotify, stream anytime, and download tracks back to your device anytime.
+            </p>
+            <div class="hero-actions">
+              <button class="upload-btn upload-btn-lg" id="heroUploadBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+                <span>Upload Music</span>
+              </button>
+              <button class="secondary-btn" id="heroNewPlaylistBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                <span>New Playlist</span>
+              </button>
+              <a class="secondary-btn apk-download-btn" id="heroDownloadApkBtn" href="/api/app/download" download="SonicBeat.apk" title="Download Sonic Beat Android APK">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-1-6h-3V8h-2v5H8l4 4 4-4z"/></svg>
+                <span>Download APK</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-grid-wrap">
+          <div class="section-head">
+            <h3>Jump back in</h3>
+          </div>
+          <div class="quick-grid" id="quickGrid"></div>
+        </div>
+
+        <div class="shelf-wrap" id="artistsShelfWrap">
+          <div class="section-head">
+            <h3>Your Artists</h3>
+            <button class="text-link-btn" id="seeAllArtistsBtn" type="button">Show all</button>
+          </div>
+          <div class="cards-row" id="artistsShelf"></div>
+        </div>
+      </section>
+
+      <!-- Collection / Playlist / Artist Header -->
+      <section class="collection-header hidden" id="collectionHeader">
+        <div class="collection-cover" id="collectionCover">
+          <img src="/assets/sonic-beat-logo.jpg" alt="Cover" id="collectionCoverImg" />
+        </div>
+        <div class="collection-meta">
+          <span class="collection-type" id="collectionType">PLAYLIST</span>
+          <h2 id="collectionTitle">All Songs</h2>
+          <p class="collection-desc" id="collectionDesc"></p>
+          <div class="collection-stats" id="collectionStats">0 songs</div>
+        </div>
+      </section>
+
+      <!-- Collection Action Bar -->
+      <div class="collection-actions hidden" id="collectionActions">
+        <button class="big-play-btn" id="collectionPlayBtn" title="Play collection" type="button">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="icon-action-pill" id="collectionShuffleBtn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+          <span>Shuffle</span>
+        </button>
+        <button class="icon-action-pill" id="downloadCollectionBtn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          <span>Download All</span>
+        </button>
+        <button class="icon-action-pill" id="collectionDedupeBtn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          <span>Remove Duplicates</span>
+        </button>
+        <button class="icon-action-pill hidden" id="renamePlaylistBtn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/></svg>
+          <span>Rename</span>
+        </button>
+        <button class="icon-action-pill danger-pill hidden" id="deletePlaylistBtn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          <span>Delete Playlist</span>
+        </button>
+      </div>
+
+      <!-- Artists Directory View -->
+      <section class="artists-directory hidden" id="artistsDirectorySection">
+        <div class="section-head">
+          <h3>Artists in Your Library</h3>
+          <span class="muted-count" id="artistsDirectoryCount">0 artists</span>
+        </div>
+        <div class="cards-grid" id="artistsDirectoryGrid"></div>
+      </section>
+
+      <!-- Upload Status / Progress -->
+      <div class="upload-status hidden" id="uploadStatus" role="status" aria-live="polite">
+        <div class="spinner"></div>
+        <span id="uploadStatusText">Uploading tracks...</span>
+      </div>
+
+      <!-- Track Library Section -->
+      <section class="library-section" id="tracksSection">
+        <div class="library-header" id="tracksHeader">
+          <div>
+            <h3 id="libraryTitle">All Songs</h3>
+            <p id="librarySubtitle">0 tracks in your library</p>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <img src="/assets/sonic-beat-logo.jpg" alt="Sonic Beat" class="empty-logo" />
+          <h4 id="emptyStateTitle">No music here yet</h4>
+          <p id="emptyStateDesc">Click the <strong>Upload</strong> button to add songs from your local device or add tracks to this playlist.</p>
+          <button class="upload-btn" id="emptyUploadBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+            <span>Upload Music</span>
+          </button>
+        </div>
+
+        <div class="track-list-wrap hidden" id="trackListWrap">
+          <div class="track-list-head">
+            <span>#</span>
+            <span>Title</span>
+            <span class="col-format">Format</span>
+            <span class="col-size">Size</span>
+            <span class="col-duration">Time</span>
+            <span class="col-actions">Actions</span>
+          </div>
+          <ul class="track-list" id="trackList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Queue Panel (Spotify-style Up Next) -->
+    <aside class="queue-panel hidden" id="queuePanel">
+      <div class="queue-header">
+        <h3>Queue</h3>
+        <button class="icon-btn" id="closeQueueBtn" title="Close queue" type="button">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="queue-body">
+        <div class="queue-group-label">Now playing</div>
+        <div id="queueNowPlaying" class="queue-empty">Nothing playing</div>
+        <div class="queue-group-label">Next up</div>
+        <ul id="queueUpNext" class="queue-list"></ul>
+      </div>
+    </aside>
+
+    <!-- Slide-up Your Library & Playlists Drawer (anchored above Down Bar) -->
+    <section class="library-drawer hidden" id="libraryDrawer" aria-label="Your Library drawer">
+      <div class="library-panel-head">
+        <div class="library-panel-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg>
+          <span>Your Library</span>
+        </div>
+        <div class="library-drawer-actions">
+          <button class="icon-btn create-pl-btn" id="drawerCreatePlaylistBtn" title="Create playlist" type="button">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          </button>
+          <button class="icon-btn" id="closeLibraryDrawerBtn" title="Close library" type="button">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lib-chips" id="libFilterChips">
+        <button class="chip active" data-lib-chip="all" type="button">All</button>
+        <button class="chip" data-lib-chip="playlists" type="button">Playlists</button>
+        <button class="chip" data-lib-chip="liked" type="button">Liked</button>
+      </div>
+
+      <ul class="sidebar-library-list" id="sidebarLibraryList"></ul>
+    </section>
+
+    <!-- Bottom Dock (Player Bar + Down Bar) -->
+    <div class="bottom-dock">
+      <!-- Player Controls Bar -->
+      <footer class="player-bar">
+        <div class="player-track">
+          <div class="player-art-wrap" id="playerArtWrap">
+            <img src="/assets/sonic-beat-logo.jpg" alt="Now Playing" class="player-art" id="playerArt" />
+          </div>
+          <div class="player-meta">
+            <div class="player-title" id="playerTitle">Select or upload a track</div>
+            <button class="player-artist player-artist-btn" id="playerArtistBtn" type="button">SONIC BEAT</button>
+          </div>
+          <button class="icon-btn fav-player-btn" id="playerFavBtn" title="Like current track" type="button" disabled>
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+          <button class="icon-btn" id="playerAddPlaylistBtn" title="Add to playlist" type="button" disabled>
+            <svg viewBox="0 0 24 24"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z"/></svg>
+          </button>
+          <button class="icon-btn" id="playerDownloadBtn" title="Download current track" type="button" disabled>
+            <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          </button>
+        </div>
+
+        <div class="player-controls-wrap">
+          <div class="player-buttons">
+            <button class="icon-btn" id="shuffleBtn" title="Shuffle" type="button">
+              <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+            </button>
+            <button class="icon-btn" id="prevBtn" title="Previous" type="button">
+              <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button class="play-pause-btn" id="playPauseBtn" title="Play / Pause" type="button">
+              <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="pauseIcon" class="hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button class="icon-btn" id="nextBtn" title="Next" type="button">
+              <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+            <button class="icon-btn" id="repeatBtn" title="Repeat: Off" type="button">
+              <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+            </button>
+          </div>
+
+          <div class="seek-row">
+            <span class="time-label" id="currentTime">0:00</span>
+            <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="Seek track" />
+            <span class="time-label" id="totalDuration">0:00</span>
+          </div>
+        </div>
+
+        <div class="player-volume">
+          <div class="mini-visualizer" title="Live Frequency">
+            <span class="pulse-dot" id="liveDot"></span>
+            <canvas id="visualizerCanvas" width="112" height="28"></canvas>
+          </div>
+          <button class="icon-btn" id="queueToggleBtn" title="Queue" type="button">
+            <svg viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></svg>
+          </button>
+          <button class="icon-btn" id="muteBtn" title="Mute / Unmute" type="button">
+            <svg id="volHighIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <svg id="volMuteIcon" class="hidden" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+          </button>
+          <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="0.85" aria-label="Volume" />
+        </div>
+      </footer>
+
+      <!-- Down Bar (converted from Sidebar) -->
+      <nav class="down-bar" aria-label="Bottom library navigation">
+        <div class="down-bar-primary">
+          <button class="down-nav-item active" data-view="home" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="down-nav-item" data-view="all" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+            <span>All Songs</span>
+            <span class="badge" id="countAll">0</span>
+          </button>
+          <button class="down-nav-item" data-view="favorites" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>Liked Songs</span>
+            <span class="badge" id="countLiked">0</span>
+          </button>
+          <button class="down-nav-item" data-view="recent" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L15 10h7V3l-2.64 2.64A8.96 8.96 0 0 0 13 3zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+            <span>Recently Added</span>
+          </button>
+          <button class="down-nav-item" data-view="artists" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <span>Artists</span>
+            <span class="badge" id="countArtists">0</span>
+          </button>
+        </div>
+
+        <div class="down-bar-playlists" id="downBarPlaylists"></div>
+
+        <div class="down-bar-actions">
+          <button class="down-nav-item" id="libraryDrawerBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg>
+            <span>Your Library</span>
+          </button>
+          <button class="down-create-btn" id="createPlaylistBtn" title="Create playlist" type="button">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            <span>New Playlist</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Create / Rename Playlist Modal -->
+  <div class="modal-backdrop hidden" id="playlistModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="playlistModalTitle">
+      <div class="modal-head">
+        <h3 id="playlistModalTitle">Create Playlist</h3>
+        <button class="icon-btn" id="closePlaylistModalBtn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <form id="playlistForm" class="modal-form">
+        <label class="field-label">
+          <span>Playlist Name</span>
+          <input type="text" id="playlistNameInput" maxlength="80" placeholder="My Golden Mix" required />
+        </label>
+        <label class="field-label">
+          <span>Description (optional)</span>
+          <input type="text" id="playlistDescInput" maxlength="200" placeholder="Vibes for late-night drives..." />
+        </label>
+        <div class="modal-actions">
+          <button class="secondary-btn" id="cancelPlaylistModalBtn" type="button">Cancel</button>
+          <button class="upload-btn" type="submit" id="savePlaylistBtn">Save Playlist</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add to Playlist Modal -->
+  <div class="modal-backdrop hidden" id="addToPlaylistModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addToPlaylistTitle">
+      <div class="modal-head">
+        <h3 id="addToPlaylistTitle">Add to Playlist</h3>
+        <button class="icon-btn" id="closeAddToPlaylistBtn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <p class="modal-subtitle" id="addToPlaylistTrackName"></p>
+      <ul class="playlist-picker-list" id="playlistPickerList"></ul>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="quickCreateFromPickerBtn" type="button">+ New Playlist</button>
+        <button class="upload-btn" id="doneAddToPlaylistBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Track Info Modal -->
+  <div class="modal-backdrop hidden" id="editTrackModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editTrackModalTitle">
+      <div class="modal-head">
+        <h3 id="editTrackModalTitle">Edit Song Details</h3>
+        <button class="icon-btn" id="closeEditTrackBtn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <form id="editTrackForm" class="modal-form">
+        <label class="field-label">
+          <span>Song Title</span>
+          <input type="text" id="editTrackTitleInput" maxlength="120" required />
+        </label>
+        <label class="field-label">
+          <span>Artist</span>
+          <input type="text" id="editTrackArtistInput" maxlength="120" required />
+        </label>
+        <div class="modal-actions">
+          <button class="secondary-btn" id="cancelEditTrackBtn" type="button">Cancel</button>
+          <button class="upload-btn" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Duplicate Analyzer Modal -->
+  <div class="modal-backdrop hidden" id="duplicatesModal">
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="duplicatesModalTitle">
+      <div class="modal-head">
+        <h3 id="duplicatesModalTitle">Duplicate Song Analyzer</h3>
+        <button class="icon-btn" id="closeDuplicatesModalBtn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <p class="modal-subtitle" id="duplicatesSummaryText">Scanning library...</p>
+      <div class="duplicates-list" id="duplicatesList"></div>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="cancelDuplicatesBtn" type="button">Close</button>
+        <button class="secondary-btn hidden" id="removeSimilarDuplicatesBtn" type="button">Remove All Listed</button>
+        <button class="upload-btn hidden" id="removeExactDuplicatesBtn" type="button">Remove Exact Duplicates</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <audio id="audioPlayer" crossorigin="anonymous"></audio>
+
+  <script src="/app.js"></script>
+</body>
+</html>

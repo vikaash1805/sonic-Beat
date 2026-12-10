@@ -1,0 +1,10 @@
+# Uploaded audio files, local database indexes, user accounts, and auth secrets
+uploads/
+node_modules/
+android-app/build/
+*.keystore
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
